@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Room Controller</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="control-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Control Room</p>
+        <h1>Room Control</h1>
+        <p class="intro">Press Start when the player enters. Pick a stage to load its mission text, toggle the room mode, and send short directions to the player topbar.</p>
+      </section>
+
+      <section class="state-card">
+        <div class="status-row">
+          <span id="connectionBadge" data-status="connecting">CONNECTING</span>
+          <span id="phaseBadge">LOADING</span>
+        </div>
+
+        <div class="mode-readout" id="modeValue">--</div>
+        <p class="stage-readout" id="stageValue">Stage --</p>
+        <p class="mode-copy" id="modeCopy">Waiting for the room mode.</p>
+        <p class="last-updated">Last update: <span id="lastUpdated">never</span></p>
+      </section>
+
+      <section class="actions-card">
+        <button class="start-button" id="startButton" type="button">Start / Restart</button>
+        <div class="stage-panel">
+          <p class="panel-label">Stage presets</p>
+          <div class="stage-grid" aria-label="Stage presets">
+            <button class="stage-button" data-stage="1" type="button"><span>Stage 1</span><small>Audio entry</small></button>
+            <button class="stage-button" data-stage="2" type="button"><span>Stage 2</span><small>Identity</small></button>
+            <button class="stage-button" data-stage="3" type="button"><span>Stage 3</span><small>Death</small></button>
+            <button class="stage-button" data-stage="4" type="button"><span>Stage 4</span><small>Keycard</small></button>
+            <button class="stage-button" data-stage="5" type="button"><span>Stage 5</span><small>Mainframe</small></button>
+            <button class="stage-button" data-stage="6" type="button"><span>Stage 6</span><small>CB103</small></button>
+            <button class="stage-button" data-stage="7" type="button"><span>Stage 7</span><small>Weakness</small></button>
+          </div>
+        </div>
+        <div class="mode-grid" aria-label="Room mode">
+          <button class="mode-button safe" data-mode="safe" type="button">Safe</button>
+          <button class="mode-button watched" data-mode="watched" type="button">Watched</button>
+          <button class="mode-button ghost" data-mode="ghost_close" type="button">Ghost Close</button>
+          <button class="mode-button inside" data-mode="inside" type="button">Inside</button>
+          <button class="mode-button lost" data-mode="lost" type="button">Lost</button>
+        </div>
+        <div class="direction-composer">
+          <label for="directionInput">Topbar direction</label>
+          <div class="direction-row">
+            <input id="directionInput" maxlength="240" type="text" placeholder="GO TO THE OLD INVESTIGATION OFFICE">
+            <button class="send-button" id="sendDirectionButton" type="button">Send Direction</button>
+          </div>
+          <span id="directionCount">0/240</span>
+        </div>
+        <div class="message-composer">
+          <label for="playerMessageInput">Message to player: # title, text, pipe table</label>
+          <textarea id="playerMessageInput" maxlength="3000" rows="8" placeholder="# DO NOT OPEN IT&#10;&#10;The red door is not part of the game.&#10;&#10;| Rule | Action |&#10;| --- | --- |&#10;| Hear knocking | Stay still |&#10;| See yourself | Look down |"></textarea>
+          <div class="composer-row">
+            <span id="messageCount">0/3000</span>
+            <button class="send-button" id="sendMessageButton" type="button">Send Message</button>
+          </div>
+        </div>
+        <p class="message" id="message">Waiting for game state.</p>
+      </section>
+    </main>
+
+    <script src="./config.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
